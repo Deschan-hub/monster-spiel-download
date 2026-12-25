@@ -16,5 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="$(tr -d '\r\n' < version.txt)"
+          cat Monster-Spiel.zip.* > Monster-Spiel.zip
+          sha256sum -c summe.txt
           gh release create "$tag" --target main --latest --title "Monster-Spiel $tag" --notes-file neu.md Monster-Spiel.zip Monster-Spiel-Launcher.exe
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/upload"
